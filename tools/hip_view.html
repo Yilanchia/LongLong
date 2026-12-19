@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>龙龙 · 三轴髋关节</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1422;color:#ebefff;font:16px system-ui;max-width:1040px;margin:3vh auto;padding:0 20px}small{letter-spacing:2px;color:#70dfcb}h1{font-size:26px;margin:10px 0 20px}section{background:#19243a;border-radius:18px;overflow:hidden}canvas{width:100%;height:clamp(300px,52vh,570px);display:block;cursor:grab;touch-action:none}footer,header{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:15px 18px}button{background:#314263;color:white;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}input{accent-color:#65e6cb}#travel{width:100%}p{line-height:1.7;color:#b9c8df}b{color:#73e0d1}label{cursor:pointer}#state{font-variant-numeric:tabular-nums}
+</style><small>PROJECT LONGLONG　 /　02 Q　·　几何研究</small>
+<h1>双髋试装 · 俯仰、侧摆与旋转</h1>
+<section><header><span style="color:#b5a2ff">● 骨盆上板与叉耳</span><b>● 大腿杆与转轴座</b><span style="color:#ffc27c">● 销轴</span><span style="color:#f697ac">● 尾座</span><label><input type="checkbox" id="cut">隐藏上架</label><button id="reset">重置视角</button></header>
+<canvas id="view"></canvas>
+<footer><input type="range" id="travel" min="0" max="3" value="0"><button data-k="0">中立位</button><button data-k="1">组合动作</button><button data-k="2">前抬</button><button data-k="3">后摆内收</button><span id="state"></span></footer></section>
+<p>拖动旋转，切换四个试装位置。角度依次为俯仰、侧摆、旋转。仅示被动运动链，不含驱动、外皮与小腿。仅供几何审查。</p>
+<script>
+const parts=(/*MODEL*/).flat()
+const el=id=>document.getElementById(id),canvas=el('view'),g=canvas.getContext('webgl',{antialias:true})
+if(!g){el('state').textContent='此设备未启用 WebGL，请使用同目录 OBJ 文件。';throw Error('WebGL')}
+function shader(type,code){
+let s=g.createShader(type);g.shaderSource(s,code);g.compileShader(s)
+if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s))
+return s}
+const prog=g.createProgram()
+g.attachShader(prog,shader(g.VERTEX_SHADER,`attribute vec3 p,n;uniform vec3 offset,scale;uniform vec2 angles;varying vec3 normal,pos;
+vec3 spin(vec3 a){float c=cos(angles.x),s=sin(angles.x),u=cos(angles.y),v=sin(angles.y);
+float x=c*a.x-s*a.y,y=s*a.x+c*a.y;return vec3(x,u*a.z+v*y,u*y-v*a.z);}
+void main(){normal=spin(n);pos=p;gl_Position=vec4(spin(p+offset)*scale,1.);}`))
+g.attachShader(prog,shader(g.FRAGMENT_SHADER,`precision mediump float;varying vec3 normal,pos;uniform vec3 color;uniform bool cut;
+void main(){if(cut&&pos.y<0.&&pos.z>0.)discard;vec3 N=normalize(normal);if(!gl_FrontFacing)N=-N;
+float l=.38+.62*max(0.,dot(N,normalize(vec3(-.4,.7,-.65))));gl_FragColor=vec4(color*l+.18*pow(max(0.,dot(N,normalize(vec3(-.2,.35,-1.)))),22.),1.);}`))
+g.linkProgram(prog);if(!g.getProgramParameter(prog,g.LINK_STATUS))throw Error(g.getProgramInfoLog(prog))
+g.useProgram(prog);g.enable(g.DEPTH_TEST);g.clearColor(.098,.141,.227,1)
+const loc=s=>g.getUniformLocation(prog,s)
+const data=parts.map(([v,f])=>{
+const buf=g.createBuffer(),arr=[]
+for(let [a,b,c] of f){
+const A=v[a],B=v[b],C=v[c],d=B.map((x,i)=>x-A[i]),e=C.map((x,i)=>x-A[i])
+let n=[0,1,2].map(i=>d[(i+1)%3]*e[(i+2)%3]-d[(i+2)%3]*e[(i+1)%3])
+n=n.map(x=>x/Math.hypot(...n))
+for(let p of [A,B,C])arr.push(...p,...n)}
+g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array(arr),g.STATIC_DRAW)
+return [buf,arr.length/6]})
+let a=.85,b=.65
+function draw(){
+const k=+el('travel').value
+el('state').textContent=['0° / 0° / 0°','28° / 15° / 20°','41° / 0° / 0°','−15° / −10° / −20°'][k]
+const W=canvas.width,H=canvas.height,S=Math.min(W/90,H/85)*2
+g.viewport(0,0,W,H);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
+g.uniform3f(loc('scale'),S/W,S/H,.012);g.uniform2f(loc('angles'),a,b)
+data.slice(k*15,k*15+15).forEach(([buf,count],i)=>{ if(i===0&&el("cut").checked)return;
+g.bindBuffer(g.ARRAY_BUFFER,buf)
+;['p','n'].forEach((s,j)=>{let at=g.getAttribLocation(prog,s);g.enableVertexAttribArray(at);g.vertexAttribPointer(at,3,g.FLOAT,false,24,12*j)})
+g.uniform3f(loc('offset'),0,0,-90)
+g.uniform3fv(loc('color'),i===0?[.71,.64,1]:i===3?[1,.56,.68]:i>=5&&[0,2,3].includes(i%5)?[.41,.93,.82]:[1,.72,.38]);g.uniform1i(loc('cut'),0)
+g.drawArrays(g.TRIANGLES,0,count)})}
+function size(){canvas.width=canvas.clientWidth*devicePixelRatio;canvas.height=canvas.clientHeight*devicePixelRatio;draw()}
+let last=null
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]}
+canvas.onpointermove=e=>{if(last){a+=(e.clientX-last[0])*.01;b+=(e.clientY-last[1])*.01;last=[e.clientX,e.clientY];draw()}}
+canvas.onlostpointercapture=()=>last=null
+el('travel').oninput=draw;el('cut').onchange=draw;el('reset').onclick=()=>{a=.85;b=.65;draw()}
+document.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{el('travel').value=e.dataset.k;draw()})
+window.onresize=size;size()
+</script></html>

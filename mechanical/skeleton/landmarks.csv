@@ -1,0 +1,16 @@
+point,front_y,side_y,back_y,pick_band_px,source
+highest,56,50,54,2,outline
+crown,72,69,69,3,hair
+eye,130,126,,2,visible
+chin,151,148,,3,outline
+neck,155,153,154,5,inferred
+shoulder,163,160,162,4,inferred
+wing,171,169,170,9,occluded
+elbow,182,180,181,5,inferred
+wrist,201,200,199,4,inferred
+fingertip,214,212,212,3,outline
+hip,207,205,206,8,occluded
+tail,208,205,206,9,occluded
+knee,236,234,235,6,inferred
+ankle,261,260,260,5,inferred
+sole,281,281,281,2,outline

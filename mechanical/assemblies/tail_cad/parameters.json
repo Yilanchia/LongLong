@@ -1,0 +1,14 @@
+{
+  "sleeve_r": 6.5,
+  "plug_r": 4.0,
+  "flat": 3.5,
+  "fit": 0.2,
+  "pin_x": 36,
+  "pin_r": 0.75,
+  "hole_r": 0.85,
+  "pin_length": 12.2,
+  "groove_depth": 0.2,
+  "groove_width": 3.4,
+  "ring_width": 3,
+  "ring_t": 0.4
+}

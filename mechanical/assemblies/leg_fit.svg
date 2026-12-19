@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640">
+<rect width="1080" height="640" fill="#101826"/>
+<text x="35" y="42" font-family="Microsoft YaHei,sans-serif" font-size="15" fill="#68dfc5">LONG LONG    /    02 J</text>
+<text x="35" y="83" font-family="Microsoft YaHei,sans-serif" font-size="28" fill="#e9eefb">屈膝时的后裙与鞋口空间</text>
+<text x="705" y="80" font-family="Microsoft YaHei,sans-serif" font-size="18" fill="#e9eefb">325 mm 档   ·   侧视   ·   前方 →</text>
+<rect x="35" y="110" width="325" height="460" rx="16" fill="#1b293f"/>
+<text x="60" y="148" font-family="Microsoft YaHei,sans-serif" font-size="19" fill="#e9eefb">屈膝增加 0°</text>
+<line x1="60" y1="450" x2="334" y2="450" stroke="#7c8ba7" stroke-width="2" stroke-linecap="round"/>
+<line x1="182" y1="177.33870000000002" x2="185.58785" y2="282.05955000000006" stroke="#96aef3" stroke-width="15" stroke-linecap="round"/>
+<line x1="185.58785" y1="282.05955000000006" x2="182" y2="374.66025" stroke="#96aef3" stroke-width="15" stroke-linecap="round"/>
+<circle cx="182.0" cy="177.33870000000002" r="10" fill="#1b293f" stroke="#d9dcff" stroke-width="3"/>
+<circle cx="185.58785" cy="282.05955000000006" r="10" fill="#1b293f" stroke="#d9dcff" stroke-width="3"/>
+<circle cx="182.0" cy="374.66025" r="10" fill="#1b293f" stroke="#d9dcff" stroke-width="3"/>
+<line x1="159.05" y1="446" x2="225.6152" y2="446" stroke="#68dfc5" stroke-width="6" stroke-linecap="round"/>
+<line x1="118.25" y1="177.33870000000002" x2="118.25" y2="438.9500085" stroke="#ffbe7b" stroke-width="4" stroke-linecap="round"/>
+<text x="53" y="535" font-family="Microsoft YaHei,sans-serif" font-size="16" fill="#e9eefb">骨盆下降 0.0 mm</text>
+<text x="53" y="558" font-family="Microsoft YaHei,sans-serif" font-size="16" fill="#ffbe7b">最低提裙量 0.0 mm</text>
+<rect x="377" y="110" width="325" height="460" rx="16" fill="#1b293f"/>
+<text x="402" y="148" font-family="Microsoft YaHei,sans-serif" font-size="19" fill="#e9eefb">屈膝增加 60°</text>
+<line x1="402" y1="450" x2="676" y2="450" stroke="#7c8ba7" stroke-width="2" stroke-linecap="round"/>
+<line x1="524" y1="207.252903" x2="576.21320585" y2="298.09953195" stroke="#96aef3" stroke-width="15" stroke-linecap="round"/>
+<line x1="576.21320585" y1="298.09953195" x2="524" y2="374.66025" stroke="#96aef3" stroke-width="15" stroke-linecap="round"/>
+<circle cx="524.0" cy="207.252903" r="10" fill="#1b293f" stroke="#d9dcff" stroke-width="3"/>
+<circle cx="576.21320585" cy="298.09953195" r="10" fill="#1b293f" stroke="#d9dcff" stroke-width="3"/>
+<circle cx="524.0" cy="374.66025" r="10" fill="#1b293f" stroke="#d9dcff" stroke-width="3"/>
+<line x1="501.05" y1="446" x2="567.6152" y2="446" stroke="#68dfc5" stroke-width="6" stroke-linecap="round"/>
+<line x1="460.25" y1="207.252903" x2="460.25" y2="468.8642115" stroke="#ffbe7b" stroke-width="4" stroke-linecap="round"/>
+<line x1="460.25" y1="450" x2="460.25" y2="468.8642115" stroke="#ff8999" stroke-width="6" stroke-linecap="round"/>
+<text x="395" y="535" font-family="Microsoft YaHei,sans-serif" font-size="16" fill="#e9eefb">骨盆下降 11.7 mm</text>
+<text x="395" y="558" font-family="Microsoft YaHei,sans-serif" font-size="16" fill="#ffbe7b">最低提裙量 8.4 mm</text>
+<rect x="719" y="110" width="325" height="460" rx="16" fill="#1b293f"/>
+<text x="744" y="148" font-family="Microsoft YaHei,sans-serif" font-size="19" fill="#e9eefb">屈膝增加 90°</text>
+<line x1="744" y1="450" x2="1018" y2="450" stroke="#7c8ba7" stroke-width="2" stroke-linecap="round"/>
+<line x1="866" y1="239.9339682" x2="937.8816797" y2="316.17275895" stroke="#96aef3" stroke-width="15" stroke-linecap="round"/>
+<line x1="937.8816797" y1="316.17275895" x2="866" y2="374.66025" stroke="#96aef3" stroke-width="15" stroke-linecap="round"/>
+<circle cx="866.0" cy="239.9339682" r="10" fill="#1b293f" stroke="#d9dcff" stroke-width="3"/>
+<circle cx="937.8816797" cy="316.17275895" r="10" fill="#1b293f" stroke="#d9dcff" stroke-width="3"/>
+<circle cx="866.0" cy="374.66025" r="10" fill="#1b293f" stroke="#d9dcff" stroke-width="3"/>
+<line x1="843.05" y1="446" x2="909.6152" y2="446" stroke="#68dfc5" stroke-width="6" stroke-linecap="round"/>
+<line x1="802.25" y1="239.9339682" x2="802.25" y2="501.5452767" stroke="#ffbe7b" stroke-width="4" stroke-linecap="round"/>
+<line x1="802.25" y1="450" x2="802.25" y2="501.5452767" stroke="#ff8999" stroke-width="6" stroke-linecap="round"/>
+<text x="737" y="535" font-family="Microsoft YaHei,sans-serif" font-size="16" fill="#e9eefb">骨盆下降 24.5 mm</text>
+<text x="737" y="558" font-family="Microsoft YaHei,sans-serif" font-size="16" fill="#ffbe7b">最低提裙量 21.2 mm</text>
+<text x="35" y="606" font-family="Microsoft YaHei,sans-serif" font-size="16" fill="#e9eefb">金色为后裙高度标记，红色为未收裙时的穿地量。绿色为试验支撑区，线宽与关节圆仅作示意。</text>
+</svg>
